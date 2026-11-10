@@ -1,9 +1,9 @@
 # Analisador de Astral de Documentos
 
-Projeto TypeScript para o enunciado **PRJ.ED.14**: uma ferramenta de linha de comando que
-avalia o "astral" de um texto com base em um dicionário configurável de palavras
-positivas, negativas e neutras. O resultado pode apoiar, por exemplo, um psicólogo na
-decisão de recomendar (ou não) uma leitura a um paciente.
+Projeto TypeScript para o enunciado **PRJ.ED.14**: uma ferramenta com **interface web** e
+**linha de comando** que avalia o "astral" de um texto com base em um dicionário
+configurável de palavras positivas, negativas e neutras. O resultado pode apoiar, por
+exemplo, um psicólogo na decisão de recomendar (ou não) uma leitura a um paciente.
 
 ## Como a classificação funciona
 
@@ -34,7 +34,40 @@ como neutro.
 npm install
 ```
 
-## Uso
+## Interface visual (web)
+
+A forma mais simples de usar o projeto é pela interface no navegador:
+
+```bash
+npm run web
+```
+
+Depois abra **http://localhost:3000**. Na interface é possível:
+
+- colar o texto no campo principal ou carregar um arquivo `.txt`;
+- carregar os textos de exemplo (alto, baixo e neutro);
+- personalizar as listas de palavras positivas, negativas e neutras;
+- ver a classificação, as contagens, o equilíbrio positivo/negativo e o ranking de palavras.
+
+Se a porta 3000 estiver ocupada, use outra:
+
+```bash
+PORT=3001 npm run web
+```
+
+No PowerShell: `$env:PORT=3001; npm run web`.
+
+Para servir a versão compilada:
+
+```bash
+npm run build
+npm run web:start
+```
+
+A interface também funciona offline: o servidor Node entrega o HTML, o CSS e o JavaScript
+e expõe uma pequena API local (`/api/dictionary`, `/api/analyze` e `/api/exemplos/:nome`).
+
+## Uso pela linha de comando
 
 Modo desenvolvimento (executa o TypeScript diretamente com `tsx`):
 
@@ -134,8 +167,14 @@ reduzir falsos negativos, já que o analisador não faz stemming.
 │   ├── texto-alto-astral.txt
 │   ├── texto-baixo-astral.txt
 │   └── texto-neutro.txt
+├── public/
+│   ├── index.html              # interface web
+│   ├── styles.css
+│   └── app.js
 ├── src/
 │   ├── index.ts                # entrada da CLI (argumentos, leitura de arquivos)
+│   ├── server.ts               # servidor da interface web
+│   ├── web.ts                  # rotas HTTP e API JSON
 │   ├── config.ts               # parser e validação do config.txt
 │   ├── text.ts                 # normalização e tokenização
 │   ├── analyzer.ts             # contagem das ocorrências e classificação
@@ -145,7 +184,8 @@ reduzir falsos negativos, já que o analisador não faz stemming.
     ├── config.test.ts
     ├── text.test.ts
     ├── analyzer.test.ts
-    └── integration.test.ts
+    ├── integration.test.ts
+    └── web.test.ts
 ```
 
 ## Testes
@@ -156,8 +196,9 @@ npm run typecheck
 ```
 
 Os testes cobrem o parser do dicionário (comentários, seções, duplicidades e erros de
-formato), a tokenização (acentos, hífen, apóstrofo e caixa), a regra de classificação e
-os textos de exemplo de alto astral, baixo astral e neutro.
+formato), a tokenização (acentos, hífen, apóstrofo e caixa), a regra de classificação, os
+textos de exemplo e as rotas HTTP da interface (página, arquivos estáticos, API de análise,
+dicionário, exemplos e erros).
 
 ## Decisões e limitações
 

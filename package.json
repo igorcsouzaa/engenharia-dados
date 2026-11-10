@@ -8,7 +8,9 @@
     "build": "tsc -p tsconfig.build.json",
     "start": "node dist/index.js",
     "dev": "tsx src/index.ts",
-    "test": "node --import tsx --test tests/text.test.ts tests/config.test.ts tests/analyzer.test.ts tests/integration.test.ts",
+    "web": "tsx src/server.ts",
+    "web:start": "node dist/server.js",
+    "test": "node --import tsx --test tests/text.test.ts tests/config.test.ts tests/analyzer.test.ts tests/integration.test.ts tests/web.test.ts",
     "typecheck": "tsc --noEmit"
   },
   "engines": {
