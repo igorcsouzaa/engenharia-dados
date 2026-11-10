@@ -1,0 +1,22 @@
+{
+  "name": "analisador-astral",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Analisador do astral de documentos a partir de um dicionário de palavras positivas, negativas e neutras (PRJ.ED.14)",
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node dist/index.js",
+    "dev": "tsx src/index.ts",
+    "test": "node --import tsx --test tests/text.test.ts tests/config.test.ts tests/analyzer.test.ts tests/integration.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "engines": {
+    "node": ">=20.6"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}
