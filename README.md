@@ -177,3 +177,10 @@ os textos de exemplo de alto astral, baixo astral e neutro.
 - análise por capítulo/seção com evolução do astral ao longo do texto;
 - pesos diferentes por palavra;
 - idioma configurável para normalização e exibição.
+
+
+## Demonstração visual
+
+O projeto inclui uma interface demonstrativa em `web/`, separada da aplicação de linha de comando. Abra `web/index.html` no navegador para apresentar o analisador. A página permite comparar exemplos, colar texto ou carregar um arquivo `.txt`, carregar o `config.txt` do projeto, ver as contagens e consultar as palavras destacadas.
+
+A interface é uma demonstração estática e não altera o funcionamento da CLI. Ela conta ocorrências de palavras configuradas; não interpreta negação, ironia ou contexto.
