@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#253d36">
+  <title>Astral — leitura de documentos</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="page-header">
+      <div><div class="brand">Astral <span>·</span> leitura de documentos</div>
+        <h1>Como está o astral desta leitura?</h1>
+        <p class="subtitle">Uma análise simples, transparente e baseada nas palavras do próprio texto.</p></div>
+      <div class="project-tag">PRJ.ED.14 <span>DEMONSTRAÇÃO</span></div>
+    </header>
+
+    <section class="toolbar" aria-label="Controles da demonstração">
+      <label for="example-select">Experimente um exemplo</label>
+      <select id="example-select"><option value="high">Alto astral</option><option value="low">Baixo astral</option><option value="neutral">Neutro</option></select>
+      <button class="button primary" id="analyze-button" type="button">Analisar texto <span aria-hidden="true">→</span></button>
+      <label class="button quiet" for="text-file">Carregar .txt</label><input id="text-file" type="file" accept=".txt,text/plain">
+      <label class="button quiet" for="config-file">Carregar config.txt</label><input id="config-file" type="file" accept=".txt,text/plain">
+      <span class="toolbar-note">Ou cole um trecho na área de texto.</span>
+    </section>
+    <p class="status" id="status" role="status">Dicionário demonstrativo carregado. Você pode selecionar o config.txt do projeto.</p>
+
+    <section class="main-grid">
+      <article class="panel editor-panel">
+        <div class="panel-heading"><div><h2>Texto para análise</h2><p id="document-name">Exemplo: texto-alto-astral.txt</p></div><span id="word-count" class="count-pill">0 palavras</span></div>
+        <textarea id="document-text" aria-label="Texto para analisar" spellcheck="false"></textarea>
+        <div class="legend"><span><i class="swatch positive"></i>positivas</span><span><i class="swatch negative"></i>negativas</span><span><i class="swatch neutral"></i>neutras</span></div>
+      </article>
+
+      <aside class="panel result-panel" aria-live="polite">
+        <div class="eyebrow">Resultado da análise</div>
+        <div id="verdict" class="verdict high"><span id="verdict-icon" class="verdict-icon">☀</span><div><h2 id="verdict-title">ALTO ASTRAL</h2><p id="verdict-description">Predomínio de palavras positivas</p></div></div>
+        <div class="eyebrow metrics-title">Como a contagem se distribui</div>
+        <div id="metrics"></div>
+        <div class="eyebrow words-title">Palavras encontradas</div>
+        <div id="word-list" class="word-list"></div>
+      </aside>
+    </section>
+
+    <section class="panel explanation-panel">
+      <div class="eyebrow">A regra é simples e explicável</div>
+      <div class="rule-row"><strong id="rule-equation">Positivas &gt; negativas = alto astral</strong><span id="rule-proof">0 &gt; 0</span><small>Palavras neutras informam, mas não alteram a classificação.</small></div>
+      <div class="quick-row"><span>Demonstração rápida</span><button type="button" data-example="high">Alto astral</button><button type="button" data-example="low">Baixo astral</button><button type="button" data-example="neutral">Neutro</button></div>
+    </section>
+
+    <details class="panel highlights-panel"><summary>Ver palavras destacadas no texto</summary><div class="highlighted-text" id="highlighted-text"></div><div class="legend"><span><i class="swatch positive"></i>positivas</span><span><i class="swatch negative"></i>negativas</span><span><i class="swatch neutral"></i>neutras</span></div></details>
+
+    <aside class="caveat"><strong>Leitura com contexto</strong><p>A ferramenta conta palavras do dicionário. Ela não identifica ironia, negação ou o contexto em que uma palavra aparece. É um apoio demonstrativo à leitura — não substitui interpretação humana nem avaliação profissional.</p></aside>
+    <footer>Comparação de ocorrências, com tratamento de maiúsculas e minúsculas conforme o exercício.</footer>
+  </main>
+</body>
+</html>
