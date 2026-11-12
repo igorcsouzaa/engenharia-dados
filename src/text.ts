@@ -1,4 +1,4 @@
-const WORD_PATTERN = /[\p{L}\p{N}]+(?:['’-][\p{L}\p{N}]+)*/gu;
+export const WORD_PATTERN = /[\p{L}\p{N}]+(?:['’-][\p{L}\p{N}]+)*/gu;
 
 export function normalizeWord(raw: string): string {
   return raw.normalize('NFC').toLocaleLowerCase('pt-BR');

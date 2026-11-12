@@ -53,6 +53,68 @@
     <details class="panel highlights-panel"><summary>Ver palavras destacadas no texto</summary><div class="highlighted-text" id="highlighted-text"></div><div class="legend"><span><i class="swatch positive"></i>positivas</span><span><i class="swatch negative"></i>negativas</span><span><i class="swatch neutral"></i>neutras</span></div></details>
 
     <aside class="caveat"><strong>Leitura com contexto</strong><p>A ferramenta conta palavras do dicionário. Ela não identifica ironia, negação ou o contexto em que uma palavra aparece. É um apoio demonstrativo à leitura — não substitui interpretação humana nem avaliação profissional.</p></aside>
+    <section class="how" aria-labelledby="how-title">
+      <div class="how-intro">
+        <div class="eyebrow">Por dentro do analisador</div>
+        <h2 id="how-title">Como funciona</h2>
+        <p>Toda a análise roda aqui no navegador, em quatro passos simples. O código é escrito em TypeScript na pasta <code>src/</code> e compilado para <code>web/app.js</code>. Os trechos abaixo vêm de lá.</p>
+      </div>
+
+      <ol class="steps">
+        <li class="step">
+          <div class="step-head"><span class="step-num">1</span><div><h3>Ler o dicionário</h3><small>src/config.ts → parseConfig</small></div></div>
+          <p>As palavras ficam em três seções, com uma palavra por linha. A página já vem com um dicionário de demonstração; o botão <strong>Carregar config.txt</strong> troca por um arquivo seu.</p>
+<pre><code><span class="c"># linhas com # são comentários</span>
+<span class="k">[positivas]</span>
+amor
+alegria
+
+<span class="k">[negativas]</span>
+medo
+tristeza
+
+<span class="k">[neutras]</span>
+mesa</code></pre>
+          <p class="note">A mesma palavra não pode aparecer em duas seções; se aparecer, a página mostra o erro e a linha logo abaixo da barra de botões.</p>
+        </li>
+
+        <li class="step">
+          <div class="step-head"><span class="step-num">2</span><div><h3>Quebrar o texto em palavras</h3><small>src/text.ts</small></div></div>
+          <p>Uma expressão regular separa as palavras, mantendo hífen e apóstrofo. Depois tudo passa para minúsculas, então <code>Amor</code>, <code>AMOR</code> e <code>amor</code> contam como a mesma palavra.</p>
+<pre><code><span class="k">export const</span> WORD_PATTERN = <span class="s">/[\p{L}\p{N}]+(?:['’-][\p{L}\p{N}]+)*/gu</span>;
+
+<span class="k">export function</span> normalizeWord(raw: <span class="k">string</span>): <span class="k">string</span> {
+  <span class="k">return</span> raw.normalize(<span class="s">'NFC'</span>).toLocaleLowerCase(<span class="s">'pt-BR'</span>);
+}
+
+<span class="c">// tokenize("Amor-próprio, AMOR!")  →  ["amor-próprio", "amor"]</span></code></pre>
+          <p class="note">Acentos contam: <code>voce</code> e <code>você</code> são palavras diferentes. Plurais também: <code>flor</code> não conta <code>flores</code>.</p>
+        </li>
+
+        <li class="step">
+          <div class="step-head"><span class="step-num">3</span><div><h3>Contar as ocorrências</h3><small>src/analyzer.ts → analyzeText</small></div></div>
+          <p>Cada palavra do texto é procurada no dicionário. Se for encontrada, soma um na categoria dela; se não, é ignorada.</p>
+<pre><code><span class="k">for</span> (<span class="k">const</span> token <span class="k">of</span> tokenize(text)) {
+  <span class="k">const</span> category = lookup.get(token);
+  <span class="k">if</span> (!category) <span class="k">continue</span>;   <span class="c">// fora do dicionário</span>
+  counts[category] += <span class="n">1</span>;
+}</code></pre>
+        </li>
+
+        <li class="step">
+          <div class="step-head"><span class="step-num">4</span><div><h3>Classificar</h3><small>src/analyzer.ts → classify</small></div></div>
+          <p>Só as positivas e as negativas entram na decisão. As neutras aparecem na contagem, mas não mudam o resultado.</p>
+<pre><code><span class="k">export function</span> classify(counts: CategoryCounts): Astral {
+  <span class="k">if</span> (counts.positive &gt; counts.negative) <span class="k">return</span> <span class="s">'high'</span>;  <span class="c">// alto</span>
+  <span class="k">if</span> (counts.negative &gt; counts.positive) <span class="k">return</span> <span class="s">'low'</span>;   <span class="c">// baixo</span>
+  <span class="k">return</span> <span class="s">'neutral'</span>;                                        <span class="c">// empate</span>
+}</code></pre>
+          <p class="note">Exemplo do texto de alto astral: 19 positivas e 2 negativas. Como 19 &gt; 2, o resultado é <strong>alto astral</strong>.</p>
+        </li>
+      </ol>
+
+    </section>
+
     <footer>Comparação de ocorrências, com tratamento de maiúsculas e minúsculas conforme o exercício.</footer>
   </main>
 </body>

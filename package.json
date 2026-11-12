@@ -5,17 +5,17 @@
   "description": "Analisador do astral de documentos a partir de um dicionário de palavras positivas, negativas e neutras (PRJ.ED.14)",
   "type": "module",
   "scripts": {
-    "build": "tsc -p tsconfig.build.json",
-    "start": "node dist/index.js",
-    "dev": "tsx src/index.ts",
-    "test": "node --import tsx --test tests/text.test.ts tests/config.test.ts tests/analyzer.test.ts tests/integration.test.ts",
-    "typecheck": "tsc --noEmit"
+    "build": "esbuild src/main.ts --bundle --format=iife --target=es2022 --outfile=web/app.js",
+    "watch": "npm run build -- --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test tests/text.test.ts tests/config.test.ts tests/analyzer.test.ts"
   },
   "engines": {
     "node": ">=20.6"
   },
   "devDependencies": {
     "@types/node": "^26.6.6",
+    "esbuild": "^0.28.2",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2"
   }

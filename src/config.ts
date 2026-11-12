@@ -1,4 +1,3 @@
-import { readFileSync } from 'node:fs';
 import { isSingleWord, normalizeWord } from './text.js';
 import type { WordCategory, WordDictionary } from './types.js';
 
@@ -95,15 +94,4 @@ export function parseConfig(
     negative: sets.negative,
     neutral: sets.neutral,
   };
-}
-
-export function loadConfig(path: string): WordDictionary {
-  let content: string;
-  try {
-    content = readFileSync(path, 'utf8');
-  } catch (error) {
-    const reason = error instanceof Error ? error.message : String(error);
-    throw new ConfigError(`Não foi possível ler a configuração "${path}": ${reason}`);
-  }
-  return parseConfig(content, path);
 }

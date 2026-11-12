@@ -19,17 +19,23 @@ export function classify(counts: CategoryCounts): Astral {
   return 'neutral';
 }
 
-export function analyzeText(
-  text: string,
-  dictionary: WordDictionary,
-  documentPath = '',
-): AnalysisResult {
+/** Índice palavra → categoria, para consultar cada palavra do texto em O(1). */
+export function buildLookup(dictionary: WordDictionary): Map<string, WordCategory> {
   const lookup = new Map<string, WordCategory>();
   for (const category of WORD_CATEGORIES) {
     for (const word of dictionary[category]) {
       lookup.set(word, category);
     }
   }
+  return lookup;
+}
+
+export function analyzeText(
+  text: string,
+  dictionary: WordDictionary,
+  documentPath = '',
+): AnalysisResult {
+  const lookup = buildLookup(dictionary);
 
   const counts: CategoryCounts = { positive: 0, negative: 0, neutral: 0 };
   const occurrences = new Map<string, MatchedWord>();

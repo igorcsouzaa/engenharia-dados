@@ -1,15 +1,46 @@
 # Analisador de Astral de Documentos
 
-Projeto TypeScript para o enunciado **PRJ.ED.14**: uma ferramenta de linha de comando que
-avalia o "astral" de um texto com base em um dicionário configurável de palavras
-positivas, negativas e neutras. O resultado pode apoiar, por exemplo, um psicólogo na
-decisão de recomendar (ou não) uma leitura a um paciente.
+Projeto para o enunciado **PRJ.ED.14**: uma página web que avalia o "astral" de um texto
+com base em um dicionário configurável de palavras positivas, negativas e neutras. O
+resultado pode apoiar, por exemplo, um psicólogo na decisão de recomendar (ou não) uma
+leitura a um paciente.
+
+## Como rodar
+
+Para só usar a página, abra `web/index.html` em um navegador moderno. O `web/app.js`
+compilado já está no repositório.
+
+Na página você pode:
+
+- escolher um dos textos de exemplo (alto astral, baixo astral, neutro);
+- colar um texto na área de edição ou carregar um arquivo `.txt`;
+- carregar o `config.txt` da raiz do projeto para usar o dicionário completo;
+- ver as contagens, as palavras encontradas e o texto com destaques.
+
+No fim da página há uma seção **Como funciona**, que explica os passos da análise com
+trechos do código.
+
+## Desenvolvimento (TypeScript)
+
+O código fica em `src/` e é compilado com esbuild para um único `web/app.js`, que roda
+direto do arquivo, sem servidor. Requer Node.js 20.6 ou superior.
+
+```bash
+npm install          # uma vez
+npm run build        # compila src/*.ts → web/app.js
+npm run watch        # recompila a cada alteração
+npm run typecheck    # checagem de tipos (tsc)
+npm test             # testes de text, config e analyzer
+```
+
+Depois de compilar, recarregue `web/index.html`. Não edite `web/app.js` à mão: ele é
+sobrescrito a cada build.
 
 ## Como a classificação funciona
 
-1. O programa lê o dicionário definido em `config.txt`.
-2. O documento é dividido em palavras, com comparação **insensível a
-   maiúsculas/minúsculas**.
+1. A página carrega o dicionário (o de demonstração, em `src/examples.ts`, ou um
+   `config.txt` enviado pelo botão).
+2. O texto é dividido em palavras, com comparação **insensível a maiúsculas/minúsculas**.
 3. As ocorrências de cada palavra são contadas e agrupadas por categoria.
 4. A classificação segue a regra:
 
@@ -22,75 +53,6 @@ decisão de recomendar (ou não) uma leitura a um paciente.
 Palavras **neutras** são contabilizadas apenas para fins informativos: não alteram a
 classificação. Um documento sem palavras positivas nem negativas também é classificado
 como neutro.
-
-## Requisitos
-
-- Node.js 20.6 ou superior (testado com Node 24)
-- npm
-
-## Instalação
-
-```bash
-npm install
-```
-
-## Uso
-
-Modo desenvolvimento (executa o TypeScript diretamente com `tsx`):
-
-```bash
-npm run dev -- --texto exemplos/texto-alto-astral.txt
-```
-
-Modo compilado:
-
-```bash
-npm run build
-npm start -- --texto exemplos/texto-alto-astral.txt
-```
-
-O documento também pode ser passado como argumento posicional:
-
-```bash
-npm run dev -- exemplos/texto-baixo-astral.txt --top 5
-```
-
-### Opções da CLI
-
-| Opção | Descrição |
-| --- | --- |
-| `-t, --texto <arquivo>` | Documento a analisar (ou 1º argumento posicional) |
-| `-c, --config <arquivo>` | Dicionário de palavras (padrão: `config.txt`) |
-| `--top <n>` | Máximo de palavras por categoria no ranking (padrão: 10) |
-| `--json` | Imprime o resultado em JSON, útil para integrar com outros sistemas |
-| `-h, --help` | Exibe a ajuda |
-
-Exemplo de saída:
-
-```text
-================================================================
-  ANALISADOR DE ASTRAL DE DOCUMENTOS
-================================================================
-Documento     : exemplos/texto-alto-astral.txt
-Configuração  : config.txt
-Palavras lidas: 154
-
-Ocorrências de palavras do dicionário
-  Positivas: 19
-  Negativas: 2
-  Neutras  : 20
-
-Resultado: ALTO ASTRAL — predomínio de palavras positivas
-
-Ranking de palavras encontradas
-  Positivas (19 ocorrência(s))
-    1. abraço (1)
-    2. alegria (1)
-    ...
-```
-
-O código de saída é `0` em caso de sucesso e `1` para erros de uso, leitura de arquivo
-ou configuração inválida.
 
 ## Formato do `config.txt`
 
@@ -119,68 +81,51 @@ Regras de validação:
 - a mesma palavra não pode aparecer em duas seções;
 - palavras são normalizadas para minúsculas;
 - expressões com espaço não são aceitas (cadastre uma palavra por linha);
-- nomes de seção no singular (`[positiva]`, `[negativa]`, `[neutra]`) também funcionam;
-- os erros informam arquivo e linha para facilitar a correção.
-
-O dicionário de exemplo já inclui formas flexionadas comuns (plurais e femininos) para
-reduzir falsos negativos, já que o analisador não faz stemming.
+- nomes de seção no singular (`[positiva]`, `[negativa]`, `[neutra]`) também funcionam.
 
 ## Estrutura do projeto
 
 ```text
 .
-├── config.txt                  # dicionário de exemplo
-├── exemplos/
-│   ├── texto-alto-astral.txt
-│   ├── texto-baixo-astral.txt
-│   └── texto-neutro.txt
+├── config.txt              # dicionário completo (carregue pela página)
+├── exemplos/               # textos .txt de exemplo para carregar
 ├── src/
-│   ├── index.ts                # entrada da CLI (argumentos, leitura de arquivos)
-│   ├── config.ts               # parser e validação do config.txt
-│   ├── text.ts                 # normalização e tokenização
-│   ├── analyzer.ts             # contagem das ocorrências e classificação
-│   ├── report.ts               # relatório textual e rótulos
-│   └── types.ts                # tipos compartilhados
-└── tests/
-    ├── config.test.ts
-    ├── text.test.ts
-    ├── analyzer.test.ts
-    └── integration.test.ts
+│   ├── main.ts             # liga a página aos módulos (eventos, renderização)
+│   ├── examples.ts         # textos de exemplo e dicionário inicial da página
+│   ├── config.ts           # parser e validação do config.txt
+│   ├── text.ts             # normalização e tokenização
+│   ├── analyzer.ts         # contagem das ocorrências e classificação
+│   └── types.ts            # tipos compartilhados
+├── tests/                  # testes de text, config e analyzer
+└── web/
+    ├── index.html          # estrutura da página
+    ├── styles.css          # visual
+    └── app.js              # gerado por `npm run build` (não editar)
 ```
 
-## Testes
+### Onde mexer
 
-```bash
-npm test
-npm run typecheck
-```
+| Quero mudar… | Onde |
+| --- | --- |
+| as palavras do dicionário inicial | `src/examples.ts` → `DEMO_CONFIG` |
+| o dicionário completo | `config.txt` (depois carregue pela página) |
+| os textos de exemplo da página | `src/examples.ts` → `EXAMPLES` |
+| a regra de alto/baixo/neutro | `src/analyzer.ts` → `classify` |
+| ignorar acentos ou tratar plural | `src/text.ts` → `normalizeWord` |
+| o formato do config | `src/config.ts` → `parseConfig` |
+| o que aparece na tela | `src/main.ts` |
+| estrutura e visual da página | `web/index.html`, `web/styles.css` |
 
-Os testes cobrem o parser do dicionário (comentários, seções, duplicidades e erros de
-formato), a tokenização (acentos, hífen, apóstrofo e caixa), a regra de classificação e
-os textos de exemplo de alto astral, baixo astral e neutro.
+Depois de mexer em `src/`, rode `npm run build`.
 
 ## Decisões e limitações
 
 - **Caixa**: `Amor`, `AMOR` e `amor` são a mesma palavra.
 - **Acentos são significativos**: `voce` e `você` são palavras diferentes. Cadastre as
   variantes desejadas no dicionário.
-- **Sem stemming**: `casa` não conta ocorrências de `casas`. O dicionário deve listar as
-  formas que se deseja considerar.
-- **Palavra inteira**: `amor` não é contado dentro de `amoral`; a tokenização respeita
-  limites de palavra e mantém hífen/apóstrofo (`amor-próprio`, `d'água`).
+- **Sem stemming**: `casa` não conta ocorrências de `casas`.
+- **Palavra inteira**: `amor` não é contado dentro de `amoral`; hífen e apóstrofo são
+  mantidos (`amor-próprio`, `d'água`).
 - **Empate**: qualquer empate entre positivas e negativas resulta em neutro, inclusive
   quando ambas as contagens são zero.
-
-## Possíveis evoluções
-
-- suporte a expressões de múltiplas palavras;
-- análise por capítulo/seção com evolução do astral ao longo do texto;
-- pesos diferentes por palavra;
-- idioma configurável para normalização e exibição.
-
-
-## Demonstração visual
-
-O projeto inclui uma interface demonstrativa em `web/`, separada da aplicação de linha de comando. Abra `web/index.html` no navegador para apresentar o analisador. A página permite comparar exemplos, colar texto ou carregar um arquivo `.txt`, carregar o `config.txt` do projeto, ver as contagens e consultar as palavras destacadas.
-
-A interface é uma demonstração estática e não altera o funcionamento da CLI. Ela conta ocorrências de palavras configuradas; não interpreta negação, ironia ou contexto.
+- A ferramenta conta palavras; não interpreta negação, ironia ou contexto.
