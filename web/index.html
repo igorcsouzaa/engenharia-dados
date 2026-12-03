@@ -3,33 +3,36 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#253d36">
-  <title>Astral — leitura de documentos</title>
+  <meta name="theme-color" content="#15181c">
+  <title>Astral: leitura de documentos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
 </head>
 <body>
   <main class="shell">
     <header class="page-header">
-      <div><div class="brand">Astral <span>·</span> leitura de documentos</div>
+      <div><div class="brand">Astral, leitura de documentos</div>
         <h1>Como está o astral desta leitura?</h1>
-        <p class="subtitle">Uma análise simples, transparente e baseada nas palavras do próprio texto.</p></div>
-      <div class="project-tag">PRJ.ED.14 <span>DEMONSTRAÇÃO</span></div>
+        </div>
+      
     </header>
 
     <section class="toolbar" aria-label="Controles da demonstração">
       <label for="example-select">Experimente um exemplo</label>
       <select id="example-select"><option value="high">Alto astral</option><option value="low">Baixo astral</option><option value="neutral">Neutro</option></select>
-      <button class="button primary" id="analyze-button" type="button">Analisar texto <span aria-hidden="true">→</span></button>
+      <button class="button primary" id="analyze-button" type="button">Analisar texto</button>
       <label class="button quiet" for="text-file">Carregar .txt</label><input id="text-file" type="file" accept=".txt,text/plain">
       <label class="button quiet" for="config-file">Carregar config.txt</label><input id="config-file" type="file" accept=".txt,text/plain">
-      <span class="toolbar-note">Ou cole um trecho na área de texto.</span>
+      
     </section>
-    <p class="status" id="status" role="status">Dicionário demonstrativo carregado. Você pode selecionar o config.txt do projeto.</p>
+    <p class="status" id="status" role="status"></p>
 
     <section class="main-grid">
       <article class="panel editor-panel">
-        <div class="panel-heading"><div><h2>Texto para análise</h2><p id="document-name">Exemplo: texto-alto-astral.txt</p></div><span id="word-count" class="count-pill">0 palavras</span></div>
+        <div class="panel-heading"><div><h2>Texto para análise</h2><p id="document-name" hidden>Exemplo: texto-alto-astral.txt</p></div><span id="word-count" class="count-pill">0 palavras</span></div>
         <textarea id="document-text" aria-label="Texto para analisar" spellcheck="false"></textarea>
         <div class="legend"><span><i class="swatch positive"></i>positivas</span><span><i class="swatch negative"></i>negativas</span><span><i class="swatch neutral"></i>neutras</span></div>
       </article>
@@ -46,13 +49,13 @@
 
     <section class="panel explanation-panel">
       <div class="eyebrow">A regra é simples e explicável</div>
-      <div class="rule-row"><strong id="rule-equation">Positivas &gt; negativas = alto astral</strong><span id="rule-proof">0 &gt; 0</span><small>Palavras neutras informam, mas não alteram a classificação.</small></div>
+      <div class="rule-row"><strong id="rule-equation">Positivas &gt; negativas = alto astral</strong><span id="rule-proof">0 &gt; 0</span></div>
       <div class="quick-row"><span>Demonstração rápida</span><button type="button" data-example="high">Alto astral</button><button type="button" data-example="low">Baixo astral</button><button type="button" data-example="neutral">Neutro</button></div>
     </section>
 
     <details class="panel highlights-panel"><summary>Ver palavras destacadas no texto</summary><div class="highlighted-text" id="highlighted-text"></div><div class="legend"><span><i class="swatch positive"></i>positivas</span><span><i class="swatch negative"></i>negativas</span><span><i class="swatch neutral"></i>neutras</span></div></details>
 
-    <aside class="caveat"><strong>Leitura com contexto</strong><p>A ferramenta conta palavras do dicionário. Ela não identifica ironia, negação ou o contexto em que uma palavra aparece. É um apoio demonstrativo à leitura — não substitui interpretação humana nem avaliação profissional.</p></aside>
+    <aside class="caveat"><strong>Limites da ferramenta</strong><p>A ferramenta conta palavras do dicionário. Ela não identifica ironia, negação ou o contexto em que uma palavra aparece. É um apoio demonstrativo à leitura e não substitui interpretação humana nem avaliação profissional.</p></aside>
     <section class="how" aria-labelledby="how-title">
       <div class="how-intro">
         <div class="eyebrow">Por dentro do analisador</div>
@@ -115,7 +118,7 @@ mesa</code></pre>
 
     </section>
 
-    <footer>Comparação de ocorrências, com tratamento de maiúsculas e minúsculas conforme o exercício.</footer>
+    
   </main>
 </body>
 </html>
